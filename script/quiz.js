@@ -176,7 +176,6 @@ async function abrirQuestionarioSessao({ materia, tema, descricao, metodologia }
     modal.hidden = false;
 
     let questoes = null;
-    let origemGeracao = "Motor Local";
 
     try {
         const controller = new AbortController();
@@ -200,12 +199,10 @@ async function abrirQuestionarioSessao({ materia, tema, descricao, metodologia }
 
         if (data && data.sucesso && Array.isArray(data.questoes) && data.questoes.length >= 5) {
             questoes = data.questoes.slice(0, 5);
-            origemGeracao = "API Gemini";
         } else if (data && data.usar_fallback_navegador && data.api_key && data.prompt && typeof consultarGeminiPeloNavegador === "function") {
             const resNav = await consultarGeminiPeloNavegador(data.api_key, data.prompt);
             if (resNav && resNav.dados && Array.isArray(resNav.dados.questoes) && resNav.dados.questoes.length >= 5) {
                 questoes = resNav.dados.questoes.slice(0, 5);
-                origemGeracao = "API Gemini";
             }
         }
     } catch (e) {
@@ -217,7 +214,7 @@ async function abrirQuestionarioSessao({ materia, tema, descricao, metodologia }
     }
 
     if (metaEl) {
-        metaEl.textContent = `Matéria: ${materia} • Metodologia: ${metodologiaUsada} • ${origemGeracao}`;
+        metaEl.textContent = `Matéria: ${materia} • Metodologia: ${metodologiaUsada}`;
     }
 
     renderizarFormularioQuestionario(bodyEl, questoes, {
