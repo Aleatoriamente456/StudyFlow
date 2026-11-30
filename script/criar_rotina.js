@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function() {
             popup.textContent = pillMarcada.dataset.description;
             popup.style.display = "block";
         } else {
-            popup.style.display = "none";
+            popup.style.display = "block";
         }
     };
 
